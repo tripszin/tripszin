@@ -58,9 +58,9 @@ export function proximoSalario(dia, hoje) {
 export function porDia(s, hoje) {
   const salario = proximoSalario(s.config.diaSalario, hoje);
   const dias = diasEntre(hoje, salario);
-  const pendente = soma(s.lancs.filter(l => l.tipo === 'despesa' && !l.feito && l.data < salario));
-  const sobra = saldoAtual(s) - pendente;
-  return { salario, dias, sobra, valor: Math.floor(Math.max(0, sobra) / dias) };
+  const contas = s.lancs.filter(l => l.tipo === 'despesa' && !l.feito && l.data < salario);
+  const sobra = saldoAtual(s) - soma(contas);
+  return { salario, dias, contas, sobra, valor: Math.floor(Math.max(0, sobra) / dias) };
 }
 
 export function resumoMes(s, mes, hoje) {

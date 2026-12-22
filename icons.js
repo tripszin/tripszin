@@ -4,6 +4,8 @@ const P = {
   lista: '<path d="M5 3.500h14V21l-2.300-1.600L14.300 21 12 19.400 9.700 21l-2.400-1.600L5 21zM9 8.500h6M9 12.500h6"/>',
   barras: '<path d="M4 20v-6h3.500v6zM10.250 20V9h3.500v11zM16.500 20V4H20v16z"/>',
   ajustes: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M5.600 18.400 7 17M17 7l1.400-1.400"/>',
+  calendario: '<path d="M4 6h16v14H4zM4 10.500h16M8.500 3.500V7M15.500 3.500V7"/>',
   mais: '<path d="M12 5v14M5 12h14"/>',
   dir: '<path d="m9 5 7 7-7 7"/>', esq: '<path d="m15 5-7 7 7 7"/>',
   fechar: '<path d="m6 6 12 12M18 6 6 18"/>',
@@ -26,29 +28,27 @@ const P = {
 export const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.outros}</svg>`;
 
 export const CATS = {
-  Moradia: ['casa', '#23863f'], Alimentação: ['carrinho', '#c2410c'], Contas: ['raio', '#a16207'],
-  Transporte: ['carro', '#0f766e'], Cartão: ['cartao', '#7527e8'], Saúde: ['saude', '#c81e5b'],
-  Lazer: ['lazer', '#b0269c'], Educação: ['livro', '#1d5fd1'], Assinaturas: ['repete', '#4f46c8'], Outros: ['outros', '#5b5570'],
+  Moradia: 'casa', Alimentação: 'carrinho', Contas: 'raio',
+  Transporte: 'carro', Cartão: 'cartao', Saúde: 'saude',
+  Lazer: 'lazer', Educação: 'livro', Assinaturas: 'repete', Outros: 'outros',
 };
 export const CATS_ENTRADA = ['Salário', 'Freela', 'Vendas', 'Outros'];
 
 export function capivara(humor = 'feliz') {
-  const olhos = humor === 'preocupada'
-    ? '<g fill="#2b1710"><circle cx="55" cy="47" r="4"/><circle cx="87" cy="47" r="4"/></g><path d="m48 37 10 -4M94 37l-10-4" stroke="#2b1710" stroke-width="3" stroke-linecap="round"/>'
-    : '<path d="M49 48q6-8 12 0M81 48q6-8 12 0" fill="none" stroke="#2b1710" stroke-width="3.500" stroke-linecap="round"/>';
-  const boca = humor === 'preocupada' ? 'M64 80q7-6 14 0' : 'M62 76q9 8 18 0';
-  return `<svg class="capi" viewBox="0 0 142 160" aria-hidden="true">
-<ellipse cx="71" cy="152" rx="46" ry="6" fill="#2a0a66" opacity=".35"/>
+  const triste = humor === 'preocupada';
+  const olhos = triste
+    ? '<g fill="#2b1710"><circle cx="55" cy="49" r="4"/><circle cx="87" cy="49" r="4"/></g><path d="m48 40 10-4M94 40l-10-4" stroke="#2b1710" stroke-width="3" stroke-linecap="round"/>'
+    : '<path d="M49 50q6-8 12 0M81 50q6-8 12 0" fill="none" stroke="#2b1710" stroke-width="3.500" stroke-linecap="round"/>';
+  return `<svg class="capi" viewBox="0 0 142 156" aria-hidden="true">
 <path d="M25 118c0-34 18-54 46-54s46 20 46 54c0 24-18 34-46 34s-46-10-46-34z" fill="#a8683c"/>
 <path d="M44 122c0-20 10-32 27-32s27 12 27 32c0 17-10 26-27 26s-27-9-27-26z" fill="#c98d5b"/>
 <ellipse cx="50" cy="149" rx="14" ry="7" fill="#6d3f22"/><ellipse cx="92" cy="149" rx="14" ry="7" fill="#6d3f22"/>
-<circle cx="37" cy="24" r="10" fill="#8a5230"/><circle cx="105" cy="24" r="10" fill="#8a5230"/><circle cx="37" cy="25" r="5" fill="#d9a07a"/><circle cx="105" cy="25" r="5" fill="#d9a07a"/>
-<path d="M30 52c0-24 14-38 41-38s41 14 41 38c0 26-13 42-41 42S30 78 30 52z" fill="#b97846"/>
-<path d="M47 72c0-13 8-20 24-20s24 7 24 20-9 19-24 19-24-6-24-19z" fill="#8a5230"/>
-<path d="M60 61q11-5 22 0-2 9-11 9t-11-9z" fill="#3a2016"/><path d="${boca}" fill="none" stroke="#3a2016" stroke-width="3" stroke-linecap="round"/>
-<circle cx="41" cy="62" r="6" fill="#f08c7a" opacity=".65"/><circle cx="101" cy="62" r="6" fill="#f08c7a" opacity=".65"/>${olhos}
-<path d="M71 15c-2-8 3-13 11-13 0 8-4 12-11 13zM71 15c0-6-4-10-11-9 1 6 5 9 11 9z" fill="#4fd17b"/>
-<rect x="43" y="102" width="56" height="38" rx="7" fill="#5b16cf"/><rect x="43" y="102" width="56" height="38" rx="7" fill="none" stroke="#a978ff" stroke-width="2"/>
-${humor === 'preocupada' ? '<path d="M71 110v13M71 131v.1" stroke="#fff" stroke-width="5" stroke-linecap="round"/>' : '<path d="m60 121 8 8 14-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'}
-<ellipse cx="41" cy="119" rx="8" ry="11" fill="#8a5230"/><ellipse cx="101" cy="119" rx="8" ry="11" fill="#8a5230"/></svg>`;
+<path d="M49 106q-3 20 13 22M93 106q3 20-13 22" fill="none" stroke="#8a5230" stroke-width="11" stroke-linecap="round"/>
+<circle cx="37" cy="28" r="10" fill="#8a5230"/><circle cx="105" cy="28" r="10" fill="#8a5230"/><circle cx="37" cy="29" r="5" fill="#d9a07a"/><circle cx="105" cy="29" r="5" fill="#d9a07a"/>
+<path d="M30 56c0-24 14-36 41-36s41 12 41 36c0 26-13 40-41 40S30 82 30 56z" fill="#b97846"/>
+<path d="M47 74c0-13 8-20 24-20s24 7 24 20-9 19-24 19-24-6-24-19z" fill="#8a5230"/>
+<path d="M60 63q11-5 22 0-2 9-11 9t-11-9z" fill="#3a2016"/><path d="${triste ? 'M64 83q7-6 14 0' : 'M62 78q9 8 18 0'}" fill="none" stroke="#3a2016" stroke-width="3" stroke-linecap="round"/>
+<circle cx="41" cy="64" r="6" fill="#f08c7a" opacity=".65"/><circle cx="101" cy="64" r="6" fill="#f08c7a" opacity=".65"/>${olhos}
+${triste ? '' : '<path d="M76 81q14 4 26-6M76 81q16 0 30 6M102 75q5-4 8-3-1 5-8 3zM106 87q5 0 7 4-5 1-7-4z" fill="#8fd14a" stroke="#4f9a2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'}
+<circle cx="71" cy="13" r="12" fill="#ff8a2b"/><path d="M71 3q5-5 11-2-3 6-11 2z" fill="#3f9a4b"/><path d="M64 10q2-4 5-4" fill="none" stroke="#ffc58f" stroke-width="2.500" stroke-linecap="round"/></svg>`;
 }
