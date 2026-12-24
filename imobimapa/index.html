@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Imobiliária Mapa</title>
-<meta name="description" content="Imobiliária Mapa: alugar, comprar e vender imóveis. Fale direto com o corretor pelo WhatsApp (12) 99183-2693.">
+<meta name="description" content="Imobiliária Mapa: alugar, comprar e vender imóveis em Lorena, SP. Fale direto com o corretor pelo WhatsApp (12) 99183-2693.">
 <meta name="theme-color" content="#e3e1dc">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='%231c69b0'%3E%3Cpath id='a' d='M0-48 12 0 0 48-12 0z'/%3E%3Cpath d='M0-48 12 0 0 48-12 0z' transform='rotate(45)'/%3E%3Cpath d='M0-48 12 0 0 48-12 0z' transform='rotate(90)'/%3E%3Cpath d='M0-48 12 0 0 48-12 0z' transform='rotate(135)'/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -55,15 +55,22 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underli
 .filtros [aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:36px 24px}
 .grade article{display:flex;flex-direction:column}
-.grade img{width:100%;aspect-ratio:1/1.1;object-fit:cover;border-radius:6px;background:var(--papel)}
+.fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:6px;background:var(--papel);aspect-ratio:1/1.05;scrollbar-width:none}
+.fotos::-webkit-scrollbar{display:none}
+.fotos img,.fotos svg{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.moldura{position:relative}
+.moldura button{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--tinta);font:600 24px/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.moldura button:hover{background:var(--sol)}
+.moldura .ant{left:10px}.moldura .prox{right:10px}
 .grade small{font-size:15px;color:var(--suave);margin:14px 0 2px}
-.grade p{color:var(--suave);font-size:16px;margin:6px 0 12px}
+.grade ul{list-style:none;padding:0;color:var(--suave);font-size:16px;line-height:1.45;margin:8px 0 14px}
+.grade li{padding:2px 0}
 .grade strong{margin-top:auto}
 .zap{display:flex;align-items:center;min-height:44px;color:var(--azul);font-weight:700;text-underline-offset:4px}
 
 .ponto{background:var(--azul);color:#fff}
 .ponto .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.ponto svg{width:100%;border-radius:6px}
+.ponto img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
 .ponto p{margin:12px 0 0;font-size:19px}
 .ponto ul{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 28px}
 .ponto li{padding:11px 0;border-top:1px solid #ffffff59;font-weight:500}
@@ -128,8 +135,8 @@ footer a{display:inline-block;padding:4px 0}
 <main>
 <div class="abre">
   <div class="in">
-    <h1>Alugue, compre ou venda seu imóvel com a Mapa</h1>
-    <p>Casas, terrenos e pontos comerciais. Você fala direto com o corretor, pelo WhatsApp.</p>
+    <h1>Alugue, compre ou venda seu imóvel em Lorena</h1>
+    <p>Casas, apartamentos, terrenos e pontos comerciais. Você fala direto com o corretor, pelo WhatsApp.</p>
     <div class="acoes"><a class="btn" href="#imoveis">Ver imóveis</a><a class="btn claro" href="#pedido">Quero anunciar o meu</a></div>
   </div>
 </div>
@@ -171,18 +178,18 @@ footer a{display:inline-block;padding:4px 0}
 </div>
 
 <section class="band" id="imoveis"><div class="in">
-  <div class="cab"><h2>Imóveis</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar imóveis"></div></div>
+  <div class="cab"><h2>Imóveis em Lorena</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar imóveis"></div></div>
   <div class="grade" id="grade"></div>
   <noscript>Veja os imóveis em <a href="https://www.instagram.com/imobimapa">instagram.com/imobimapa</a>.</noscript>
 </div></section>
 
 <section class="band ponto"><div class="in">
-  <svg viewBox="0 0 640 480" role="img" aria-label="Ilustração do ponto comercial de esquina"><path d="M0 0h640v480H0z" fill="#a9d0ee"/><path d="M0 330Q160 250 330 300T640 270V480H0z" fill="#7fb2d8"/><path d="M0 420h640v60H0z" fill="#38444f"/><path d="M0 404h640v22H0z" fill="#e3e1dc"/><use href="#esquina" x="75" y="16" width="490" height="401"/></svg>
+  <img src="fotos/galpao-destaque.jpg" alt="Interior do galpão industrial, amplo e iluminado" loading="lazy">
   <div>
-    <h2>Ponto comercial para locação no Centro</h2>
-    <p>Barão da Bocaina, 149</p>
-    <ul><li>Dois pisos amplos</li><li>Banheiros no térreo e no superior</li><li>Banheiro adaptado para PCD</li><li>Área reservada ao fundo</li><li>Localização estratégica</li><li>Construção moderna</li></ul>
-    <a class="btn sol" data-zap="Olá! Vi no site o ponto comercial na Barão da Bocaina, 149, Centro. Ainda está disponível para locação?">Perguntar sobre este ponto</a>
+    <h2>Galpão industrial de 2.800 m² para locação</h2>
+    <p>Rodovia Presidente Dutra, km 51, Lorena. R$ 14,00 por m².</p>
+    <ul><li>Pé-direito de 8 metros</li><li>Piso para 6 toneladas por m²</li><li>1 doca e guarita</li><li>Escritório de 180 m²</li><li>Refeitório de 50 m²</li><li>Cabine primária de energia</li><li>Hidrantes e reservatório de 49.000 litros</li><li>Potencial de mais 4.000 m²</li></ul>
+    <a class="btn sol" data-zap="Olá! Vi no site o galpão industrial na Dutra, km 51. Ainda está disponível para locação?">Perguntar sobre o galpão</a>
   </div>
 </div></section>
 
@@ -207,10 +214,10 @@ footer a{display:inline-block;padding:4px 0}
 
 <section class="band equipe" id="contato"><div class="in">
   <div><h2>Fale com quem vai te atender</h2>
-    <dl><div><dt>Marcelo Esteves</dt><dd>Creci 275760F</dd></div></dl></div>
+    <dl><div><dt>Marcelo Esteves</dt><dd>Creci 275760-F</dd></div><div><dt>Matheus Ramos Marton</dt><dd>Creci 299839-F</dd></div></dl></div>
   <div><a class="fone" href="tel:+5512991832693">(12) 99183-2693</a><a class="btn sol" data-zap="Olá! Vim pelo site e gostaria de falar com um corretor.">Chamar no WhatsApp</a></div>
 </div></section>
-<footer><div class="in"><span>Imobiliária Mapa. Disponibilidade e valores devem ser confirmados com o corretor.</span><a href="https://www.instagram.com/imobimapa" target="_blank" rel="noopener">Instagram @imobimapa</a></div></footer>
+<footer><div class="in"><span>Imobiliária Mapa, Lorena, SP. Disponibilidade e valores devem ser confirmados com o corretor.</span><a href="https://www.instagram.com/imobimapa" target="_blank" rel="noopener">Instagram @imobimapa</a></div></footer>
 
 <script src="imoveis.js"></script>
 <script>
@@ -221,16 +228,18 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};
 
 for (const a of document.querySelectorAll("[data-zap]")) Object.assign(a, {href: zap(a.dataset.zap), target: "_blank", rel: "noopener"});
 
+const desenho = `<svg viewBox="0 0 440 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração, foto em breve"><path d="M0 0h440v420H0z" fill="#a9d0ee"/><path d="M0 372h440v48H0z" fill="#38444f"/><use href="#esquina" x="30" y="66" width="380" height="311"/></svg>`;
 let filtro = "Todos";
 const opcoes = ["Todos", ...new Set([...IMOVEIS.map(i => i.finalidade), ...IMOVEIS.map(i => i.tipo)].filter(Boolean))];
 const desenha = () => {
   $("filtros").innerHTML = opcoes.map(o => `<button type="button" aria-pressed="${o === filtro}">${esc(o)}</button>`).join("");
   $("grade").innerHTML = IMOVEIS.filter(i => filtro === "Todos" || i.finalidade === filtro || i.tipo === filtro).map(i => `<article>
-    <img src="${esc(i.foto)}" alt="${esc(i.titulo)}" loading="lazy">
-    <small>${[i.tipo, i.finalidade, i.bairro].filter(Boolean).map(esc).join(" · ")}</small>
-    <h3>${esc(i.titulo)}</h3><p>${esc(i.detalhes)}</p>
+    <div class="moldura"><div class="fotos"${i.fotos.length > 1 ? ` tabindex="0" role="group" aria-label="Fotos: ${esc(i.titulo)}"` : ""}>${i.fotos.map((f, n) => `<img src="${esc(f)}" alt="${esc(i.titulo)}, foto ${n + 1}" loading="lazy">`).join("") || desenho}</div>
+    ${i.fotos.length > 1 ? `<button type="button" class="ant" aria-label="Foto anterior">‹</button><button type="button" class="prox" aria-label="Próxima foto">›</button>` : ""}</div>
+    <small>${[`${i.tipo} ${{Comprar: "à venda", Alugar: "para alugar"}[i.finalidade] || ""}`.trim(), i.bairro].filter(Boolean).map(esc).join(" · ")}</small>
+    <h3>${esc(i.titulo)}</h3><ul>${i.itens.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
     <strong>${esc(i.preco || "Valor sob consulta")}</strong>
-    <a class="zap" target="_blank" rel="noopener" href="${esc(zap(`Olá! Vi no site o imóvel "${i.titulo}". Pode me passar valor e disponibilidade?`))}" aria-label="Perguntar no WhatsApp sobre ${esc(i.titulo)}">Perguntar no WhatsApp</a>
+    <a class="zap" target="_blank" rel="noopener" href="${esc(zap(`Olá! Vi no site o imóvel "${i.titulo}". Ainda está disponível?`))}" aria-label="Perguntar no WhatsApp sobre ${esc(i.titulo)}">Perguntar no WhatsApp</a>
   </article>`).join("");
 };
 $("filtros").onclick = e => {
@@ -239,6 +248,12 @@ $("filtros").onclick = e => {
   $("filtros").querySelector("[aria-pressed=true]").focus();
 };
 desenha();
+$("grade").onclick = e => {
+  const b = e.target.closest(".moldura button"); if (!b) return;
+  const f = b.parentElement.querySelector(".fotos"), n = f.children.length;
+  const i = Math.round(f.scrollLeft / f.clientWidth) + (b.className === "prox" ? 1 : -1);
+  f.scrollTo({left: (i + n) % n * f.clientWidth, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+};
 
 const form = $("form");
 const rotulos = {alugar: "Aluguel até", comprar: "Valor até", vender: "Valor pretendido"};
